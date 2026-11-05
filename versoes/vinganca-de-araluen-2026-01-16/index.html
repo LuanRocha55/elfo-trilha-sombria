@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranger: A Vingança de Araluen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Grenze+Gotisch:wght@100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="vignette"></div>
+    <div id="mira"></div>
+    <div id="menu-inicial" class="overlay">
+        <div class="fog-intro"></div>
+        <div id="tela-titulo">
+            <h1>RANGER</h1>
+            <h2>A VINGANÇA DE ARALUEN</h2>
+            <div id="controles-intro">
+                <p>WASD ou SETAS para mover</p>
+                <p>ESPAÇO para interagir com pistas</p>
+            </div>
+            <button class="btn-jogar" onclick="Motor.iniciarJogo()">INICIAR JORNADA</button>
+        </div>
+    </div>
+
+    <div id="hud-jogo" class="hidden">
+        <div id="bussola">?</div>
+        <div id="info-fase">
+            <span id="nome-fase">O Bosque do Silêncio</span>
+        </div>
+
+        <div id="stats-rpg">
+            <div>Nível: <span id="lvl-txt">1</span></div>
+            <div>XP: <span id="xp-txt">0</span></div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-row">
+                <div class="label-stat">Vida</div>
+                <div class="barra-container">
+                    <div id="vida-cheia" class="barra-fill vida-fill"></div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="label-stat">Vigor</div>
+                <div class="barra-container">
+                    <div id="stamina-cheia" class="barra-fill stamina-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ammo-display" class="ammo-box">ARCO (Madeira)</div>
+
+        <div id="potions-display">
+            <div class="potion-slot">
+                <div class="key-hint">1</div>
+                <div class="potion-icon hp-potion"></div>
+                <div class="potion-count">x<span id="hp-pot-count">3</span></div>
+            </div>
+            <div class="potion-slot">
+                <div class="key-hint">2</div>
+                <div class="potion-icon stamina-potion"></div>
+                <div class="potion-count">x<span id="stamina-pot-count">3</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dialogo-box" class="hidden">
+        <div id="texto-narrativo"></div>
+        <button class="btn-proximo" onclick="Investigacao.fecharDialogo()">CONTINUAR</button>
+    </div>
+
+    <canvas id="gameCanvas" width="800" height="600">
+        Seu navegador não suporta o elemento Canvas HTML5. Por favor, atualize seu navegador para jogar.
+    </canvas>
+
+    <div id="legenda">Investigue os rastros brilhantes na floresta...</div>
+
+    <script src="js/fases.js"></script>
+    <script src="js/investigacao.js"></script>
+    <script src="js/personagens.js"></script>
+    <script type="module" src="js/engine.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Elfo: A Trilha Sombria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Grenze+Gotisch:wght@100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="menu-inicial" class="overlay">
+        <div class="fog-intro"></div>
+        <div id="tela-titulo" style="position: relative; z-index: 10;">
+            <h1 style="opacity: 0; animation: fadeInTitle 3s ease-out forwards 1.5s;">ELFO</h1>
+            <h2
+                style="margin-top: -20px; margin-bottom: 30px; color: #88aa88; font-size: 20px; letter-spacing: 5px; text-shadow: 0 0 10px #000; font-family: 'Almendra', serif; opacity: 0; transform: translateY(10px); animation: fadeInSub 2s ease-out forwards 3.5s;">
+                A TRILHA SOMBRIA</h2>
+            <div
+                style="opacity: 0; animation: fadeInBtn 2s ease-out forwards 5s; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                <button class="btn btn-start" onclick="mostrarSinopse()">Iniciar Caçada</button>
+                <button class="btn" onclick="abrirConfig('menu')"
+                    style="padding: 8px 30px; font-size: 16px;">Configurações</button>
+            </div>
+        </div>
+        <div id="tela-sinopse" style="display: none; flex-direction: column; align-items: center;">
+            <p style="max-width: 700px; line-height: 1.6; font-size: 25px; text-shadow: 0 0 10px #000;">
+                Você é um Aprendiz de Ranger em sua primeira missão solo. O posto avançado está em ruínas e você está
+                sozinho na mata, armado apenas com uma adaga.
+                <br><br>
+                Sua missão: Rastrear a ameaça desconhecida.
+                Encontre todas as 8 pistas narrativas para revelar a localização do inimigo.
+            </p>
+            <div class="btn-accept" onclick="mostrarInstrucoes()">[CLIQUE PARA ACEITAR A MISSÃO]</div>
+        </div>
+        <div id="tela-instrucoes" style="display: none; flex-direction: column; align-items: center;">
+            <h2 style="color: #d4af37; font-size: 30px; margin-bottom: 20px; text-shadow: 0 0 10px #000;">COMANDOS</h2>
+            <table class="instructions-table">
+                <tr>
+                    <td>
+                        <div style="display: inline-block; text-align: center;">
+                            <span class="key-icon" style="margin-bottom: 5px;">W</span><br>
+                            <span class="key-icon">A</span><span class="key-icon">S</span><span
+                                class="key-icon">D</span>
+                        </div>
+                    </td>
+                    <td>Mover</td>
+                </tr>
+                <tr>
+                    <td><span class="key-icon" style="padding: 2px 15px;">SHIFT</span></td>
+                    <td>Correr (Segurar) / Esquivar (2x)</td>
+                </tr>
+                <tr>
+                    <td><span class="key-icon" style="padding: 2px 30px;">ESPAÇO</span></td>
+                    <td>Pular / Interagir</td>
+                </tr>
+                <tr>
+                    <td><span class="key-icon">Q</span></td>
+                    <td>Trocar Arma</td>
+                </tr>
+                <tr>
+                    <td><span class="key-icon">R</span></td>
+                    <td>Alternar Flechas</td>
+                </tr>
+                <tr>
+                    <td>
+                        <svg width="24" height="36" viewBox="0 0 24 36"
+                            style="vertical-align: middle; filter: drop-shadow(0 0 2px #000);">
+                            <path d="M2 14 V 24 A 10 10 0 0 0 22 24 V 14 Z" fill="none" stroke="#d4af37"
+                                stroke-width="2" />
+                            <path d="M2 14 V 10 A 10 10 0 0 1 12 2 V 14 Z" fill="#d4af37" stroke="#d4af37"
+                                stroke-width="2" />
+                            <path d="M12 14 V 2 A 10 10 0 0 1 22 10 V 14 Z" fill="none" stroke="#d4af37"
+                                stroke-width="2" />
+                        </svg>
+                    </td>
+                    <td>Atacar / Carregar Arco</td>
+                </tr>
+                <tr>
+                    <td>
+                        <svg width="24" height="36" viewBox="0 0 24 36"
+                            style="vertical-align: middle; filter: drop-shadow(0 0 2px #000);">
+                            <path d="M2 14 V 24 A 10 10 0 0 0 22 24 V 14 Z" fill="none" stroke="#d4af37"
+                                stroke-width="2" />
+                            <path d="M2 14 V 10 A 10 10 0 0 1 12 2 V 14 Z" fill="none" stroke="#d4af37"
+                                stroke-width="2" />
+                            <path d="M12 14 V 2 A 10 10 0 0 1 22 10 V 14 Z" fill="#d4af37" stroke="#d4af37"
+                                stroke-width="2" />
+                        </svg>
+                    </td>
+                    <td>Bloquear / Mirar</td>
+                </tr>
+                <tr>
+                    <td><span class="key-icon">1</span> / <span class="key-icon">2</span></td>
+                    <td>Poções (Vida / Energia)</td>
+                </tr>
+                <tr>
+                    <td><span class="key-icon">J</span></td>
+                    <td>Diário</td>
+                </tr>
+            </table>
+            <div class="btn-accept" onclick="iniciarJogoReal()">[COMEÇAR JORNADA]</div>
+        </div>
+    </div>
+
+    <div id="tela-config" class="overlay">
+        <h2 style="color: #d4af37; font-size: 36px; margin-bottom: 20px; margin-top: 0;">CONFIGURAÇÕES</h2>
+
+        <div id="config-main" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="config-row">
+                <span>Volume Geral</span>
+                <input type="range" min="0" max="1" step="0.1" value="0.5" oninput="atualizarVolume(this.value)">
+            </div>
+            <div class="config-row">
+                <span>Sensibilidade Mouse</span>
+                <input type="range" min="0.0005" max="0.005" step="0.0005" value="0.002"
+                    oninput="atualizarSensibilidade(this.value)">
+            </div>
+            <button class="btn" onclick="abrirControles()" style="margin-top: 15px; width: 100%;">Configurar
+                Teclas</button>
+            <button class="btn" onclick="fecharConfig()" style="margin-top: 20px;">Salvar e Voltar</button>
+        </div>
+
+        <div id="config-controls" style="width: 100%; display: none; flex-direction: column; align-items: center;">
+            <h3 style="color: #88aa88; margin: 15px 0;">CONTROLES</h3>
+            <div id="lista-teclas" style="width: 100%;"></div>
+            <button class="btn" onclick="voltarConfigMain()" style="margin-top: 20px;">Voltar</button>
+        </div>
+    </div>
+
+    <div id="menu-pausa" class="overlay">
+        <h2>JOGO PAUSADO</h2>
+        <button class="btn" onclick="continuarJogo()" style="margin-bottom: 20px; width: 250px;">Continuar</button>
+        <button class="btn" onclick="abrirConfig('pause')" style="margin-bottom: 20px; width: 250px;">Opções</button>
+        <button class="btn" onclick="location.reload()"
+            style="width: 250px; border-color: #800; color: #f88;">Sair</button>
+    </div>
+
+    <div id="game-over" class="overlay">
+        <h1>VOCÊ TOMBOU</h1>
+        <p style="font-size: 20px; color: #ff9999;">A floresta consumiu sua alma...</p>
+        <button class="btn" onclick="respawn()">Renascer (Checkpoint)</button>
+    </div>
+
+    <div id="victory" class="overlay">
+        <h1 style="margin-top: 10vh; font-size: 80px; text-shadow: 0 0 20px #00ffaa;">A CAÇADA TERMINOU</h1>
+        <div style="flex-grow: 1;"></div>
+        <div style="margin-bottom: 50px; text-align: center;">
+            <p style="font-size: 24px; color: #fff; text-shadow: 0 0 5px #000; margin-bottom: 20px;">Criado por: Luan
+                Rocha</p>
+            <button class="btn" onclick="location.reload()">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <div id="skill-unlock"
+        style="position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; display: none; z-index: 200;">
+        <h1 style="color: #00ffff; text-shadow: 0 0 20px #00ffff; font-size: 60px; margin: 0;">ARCO DESBLOQUEADO</h1>
+        <p style="font-size: 30px; color: #fff; text-shadow: 0 0 10px #000;">Pressione [Q] para trocar de arma</p>
+    </div>
+
+    <div id="minimap">
+        <div id="minimap-player"></div>
+    </div>
+    <div id="damage-overlay"></div>
+    <div id="crosshair"></div>
+    <div id="compass-container">
+        <div id="compass-quest-marker"></div>
+    </div>
+    <div id="compass-arrow"></div>
+
+    <div id="journal-hint">DIÁRIO [J]</div>
+    <div id="journal-ui">
+        <h2
+            style="color: #d4af37; text-align: center; border-bottom: 1px solid #444; padding-bottom: 10px; margin-top: 0;">
+            DIÁRIO DE BORDO</h2>
+        
+        <div class="journal-tabs">
+            <button class="journal-tab active" onclick="switchJournalTab('pistas')">Pistas</button>
+            <button class="journal-tab" onclick="switchJournalTab('bestiario')">Bestiário</button>
+        </div>
+
+        <div id="journal-content-pistas" class="journal-content active">
+            <ul id="journal-entries" style="list-style: none; padding: 0;">
+                <li id="journal-empty" style="color: #666; font-style: italic; text-align: center; border: none;">As páginas estão em branco...</li>
+            </ul>
+        </div>
+        <div id="journal-content-bestiario" class="journal-content">
+            <ul id="journal-bestiary" style="list-style: none; padding: 0;">
+                <li id="bestiary-empty" style="color: #666; font-style: italic; text-align: center; border: none;">Nenhuma criatura registrada...</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 10px; font-size: 14px; color: #888; text-align: center;">Pressione 'J' para fechar</div>
+    </div>
+
+    <div id="flash-overlay"></div>
+    <div id="blur-overlay"></div>
+    <div id="seta-inimigo"></div>
+    <div id="boss-floating-bar">
+        <div id="boss-floating-fill"></div>
+    </div>
+    <div id="mentor-dialogue"></div>
+    <div id="interface">
+        <div class="interface-title">APRENDIZ DE RANGER</div>
+
+        <div class="stat-row">
+            <div class="barra-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff3333" style="filter: drop-shadow(0 0 2px #ff0000);">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg> Vida
+            </div>
+            <div class="barra-container">
+                <div id="vida-cheia" class="barra-fill hp-fill"></div>
+            </div>
+        </div>
+
+        <div class="stat-row">
+            <div class="barra-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffff" style="filter: drop-shadow(0 0 2px #00ffff);">
+                    <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+                </svg> Vigor
+            </div>
+            <div class="barra-container">
+                <div id="stamina-cheia" class="barra-fill stamina-fill"></div>
+            </div>
+        </div>
+
+        <div id="ammo-display" class="ammo-box">ADAGA (Infinito)</div>
+
+        <div id="potions-display">
+            <div class="potion-slot">
+                <div class="key-hint">1</div>
+                <div class="potion-icon hp-potion"></div>
+                <div class="potion-count">x<span id="hp-pot-count">3</span></div>
+            </div>
+            <div class="potion-slot">
+                <div class="key-hint">2</div>
+                <div class="potion-icon stamina-potion"></div>
+                <div class="potion-count">x<span id="stamina-pot-count">3</span></div>
+            </div>
+        </div>
+
+        <div id="inimigo-vida-barra">
+            <div class="boss-name">REI BÁRBARO</div>
+            <div class="barra-container boss-bar-container">
+                <div id="inimigo-vida-cheia" class="barra-fill boss-fill"></div>
+            </div>
+        </div>
+    </div>
+    <div id="legenda">Busque as pistas brilhantes na floresta...</div>
+
+    <script
+        type="importmap"> { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } } </script>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+
+</html>

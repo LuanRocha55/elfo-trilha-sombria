@@ -1,0 +1,302 @@
+/* --- BASE E FONTES (MANTIDAS) --- */
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  cursor: crosshair;
+  font-family: "Almendra", serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  user-select: none;
+}
+
+h1,
+h2 {
+  font-family: "Grenze Gotisch", serif;
+  text-transform: uppercase;
+}
+
+/* --- EFEITOS DE IMERSÃO --- */
+#vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5; /* Acima do jogo, abaixo do HUD */
+  background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.9) 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#bussola {
+  position: absolute;
+  top: -15px;
+  right: -10px;
+  font-size: 24px;
+  color: #d4af37;
+  text-shadow: 0 0 5px #000;
+}
+
+/* --- MIRA (CURSOR DINÂMICO) --- */
+#mira {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 20;
+  transition: all 0.2s ease;
+}
+
+/* Estado: Furtivo (Ranger Cloak) */
+#mira.stealth {
+  background: #00ffff;
+  box-shadow: 0 0 8px #00ffff;
+  width: 4px;
+  height: 4px;
+  opacity: 0.8;
+}
+
+/* Estado: Pista Encontrada (Sentido de Ranger) */
+#mira.pista {
+  background: #d4af37;
+  box-shadow: 0 0 15px #d4af37, 0 0 5px #fff;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  background: transparent;
+}
+
+/* --- INTERFACE DE JOGO (ESTILO REAPROVEITADO) --- */
+#hud-jogo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 280px;
+  padding: 15px;
+  color: #e0e0e0;
+  z-index: 10;
+  /* Reaproveitando seu gradiente e bordas originais */
+  background: linear-gradient(
+    135deg,
+    rgba(20, 22, 20, 0.95),
+    rgba(10, 10, 10, 0.98)
+  );
+  border: 2px solid #4a3c31;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #1a1a1a, 0 0 0 4px #556b2f,
+    0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+#stats-rpg {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-family: "Grenze Gotisch", serif;
+  font-size: 22px;
+  color: #d4af37;
+}
+
+/* --- BARRAS DE STATUS (MANTIDAS) --- */
+.barra-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(40, 45, 40, 0.8);
+  border: 1px solid #333;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.barra-fill {
+  height: 100%;
+  transition: width 0.3s ease-out;
+}
+
+.vida-fill {
+  background: linear-gradient(90deg, #8b0000, #ff3333);
+  box-shadow: 0 0 10px rgba(255, 50, 50, 0.4);
+}
+
+.stamina-fill {
+  background: linear-gradient(90deg, #008b8b, #00ffff);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+/* --- TELA INICIAL (ESTILO FOG/GÓTICO) --- */
+#menu-inicial {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  background: radial-gradient(
+    circle at center,
+    rgba(30, 45, 30, 0.9) 0%,
+    rgba(5, 10, 5, 1) 90%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#tela-titulo {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px 60px;
+  border: 1px solid #556b2f;
+  border-radius: 8px;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(85, 107, 47, 0.2);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+#tela-titulo h1 {
+  font-size: 80px;
+  margin: 0;
+  color: #d4af37;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.4);
+  letter-spacing: 5px;
+  line-height: 1;
+}
+
+#tela-titulo h2 {
+  font-size: 24px;
+  margin: 0 0 20px 0;
+  color: #8f9e8f;
+  letter-spacing: 8px;
+  border-bottom: 1px solid #556b2f;
+  padding-bottom: 15px;
+  width: 100%;
+}
+
+#controles-intro {
+  color: #ccc;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.btn-jogar {
+  background: linear-gradient(180deg, #2a332a 0%, #1a1a1a 100%);
+  color: #d4af37;
+  border: 2px solid #556b2f;
+  padding: 15px 50px;
+  font-family: "Grenze Gotisch", serif;
+  font-size: 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 0 2px 2px #000;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  margin-top: 10px;
+}
+
+.btn-jogar:hover {
+  background: linear-gradient(180deg, #3a4a3a 0%, #2a332a 100%);
+  color: #fff;
+  border-color: #d4af37;
+  box-shadow: 0 0 25px rgba(85, 107, 47, 0.6);
+  transform: translateY(-2px);
+}
+
+/* --- CAIXA DE DIÁLOGO NARRATIVO (NOVO) --- */
+#dialogo-box {
+  position: absolute;
+  bottom: 40px;
+  width: 600px;
+  padding: 25px;
+  z-index: 50;
+  background: rgba(10, 12, 10, 0.95);
+  border-left: 5px solid #d4af37; /* Detalhe em Dourado */
+  border-top: 1px solid #4a3c31;
+  color: #eee8aa;
+  font-size: 20px;
+  line-height: 1.6;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+}
+
+#texto-narrativo::first-letter {
+  font-size: 35px;
+  font-family: "Grenze Gotisch", serif;
+  color: #d4af37;
+}
+
+.clue-desc {
+  font-size: 24px;
+  color: #fff;
+  margin: 0 0 15px 0;
+  font-family: "Almendra", serif;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.clue-thought {
+  font-size: 18px;
+  color: #8f9e8f; /* Verde pálido para pensamento */
+  font-style: italic;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* --- ELEMENTOS DE AMMO E POÇÕES (MANTIDOS) --- */
+.ammo-box {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #88aa88;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.potion-slot {
+  display: inline-block;
+  width: 45px;
+  height: 45px;
+  margin-right: 10px;
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid #444;
+  position: relative;
+}
+
+.key-hint {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  font-size: 10px;
+  background: #556b2f;
+  padding: 2px 5px;
+}
+
+/* --- UTILITÁRIOS --- */
+.hidden {
+  display: none !important;
+}
+
+/* Efeito de Névoa que você usou na intro */
+.fog-intro {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url("assets/fog.png"); /* Se tiver a imagem */
+  opacity: 0.2;
+  pointer-events: none;
+  animation: drift 60s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 1000px 0;
+  }
+}

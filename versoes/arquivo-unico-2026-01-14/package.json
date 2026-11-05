@@ -1,0 +1,10 @@
+{
+  "name": "expedicao_ranger",
+  "main": "index.html",
+  "window": {
+    "title": "Ranger: O Silêncio de Araluen",
+    "width": 1280,
+    "height": 720,
+    "icon": "icone.png"
+  }
+}
