@@ -2,6 +2,8 @@
 
 Jogo 3D em primeira pessoa feito no navegador com JavaScript e [Three.js](https://threejs.org/), com visual em blocos. A história mistura a série de livros *Rangers: A Ordem dos Arqueiros* (Araluen, Will, Halt) com o clima dos filmes do *Senhor dos Anéis* (orcs, floresta sombria).
 
+**Jogar no navegador:** https://luanrocha55.github.io/elfo-trilha-sombria/
+
 > Protótipo feito entre 12 e 16 de janeiro de 2026 e recuperado de um backup do OneDrive. Projeto pausado.
 
 ## História
