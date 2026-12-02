@@ -2784,14 +2784,6 @@ function animate() {
 
     if (!jogoAtivo) return;
 
-    if (mapPhase === 0) {
-      if (window.gameCtx) {
-        window.gameCtx.isMoving = isMoving;
-        window.gameCtx.isCrouching = isCrouching;
-        updatePrologue(window.gameCtx);
-      }
-    }
-
     if (hitStopFrame > 0) {
       hitStopFrame--;
       renderer.render(scene, camera);
@@ -2815,6 +2807,16 @@ function animate() {
       keys[keyMap.right];
     isCrouching = keys[keyMap.crouch];
     const isSprinting = keys[keyMap.sprint] && isMoving && stamina > 0;
+
+    // O prólogo usa isMoving e isCrouching: só pode rodar depois que eles são calculados
+    // (antes, o acesso caía na "zona morta" do const e derrubava o loop no primeiro quadro).
+    if (mapPhase === 0) {
+      if (window.gameCtx) {
+        window.gameCtx.isMoving = isMoving;
+        window.gameCtx.isCrouching = isCrouching;
+        updatePrologue(window.gameCtx);
+      }
+    }
 
     rotationY = THREE.MathUtils.lerp(rotationY, targetRotationY, 0.2);
     cameraPitch = THREE.MathUtils.lerp(cameraPitch, targetCameraPitch, 0.2);
